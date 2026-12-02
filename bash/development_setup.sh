@@ -238,7 +238,7 @@ function InstallEssentialPackages {
     if ./"fetch${FETCH_BIN_EXT}" --version >/dev/null 2>&1; then
       cp -f ./"fetch${FETCH_BIN_EXT}" "$LOCAL_BIN_PATH"/"fetch${FETCH_BIN_EXT}"
     elif [[ -n "$FETCH_ALT_URL" ]]; then
-      curl -fsSL -o "$LOCAL_BIN_PATH"/"fetch${FETCH_BIN_EXT}" "$FETCH_URL"
+      curl -fsSL -o "$LOCAL_BIN_PATH"/"fetch${FETCH_BIN_EXT}" "$FETCH_ALT_URL"
       chmod 755 "$LOCAL_BIN_PATH"/"fetch${FETCH_BIN_EXT}"
     fi
     popd >/dev/null 2>&1
