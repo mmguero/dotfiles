@@ -675,6 +675,11 @@ function pipup() {
   python3 -m pip list --outdated --format=json | jq -r '.[] | "\(.name)==\(.latest_version)"' | cut -d = -f 1  | xargs -r -n1 python3 -m pip install --upgrade
 }
 
+function pipdl() {
+  python3 -m pip download --no-deps --only-binary :all: -d "$(pwd)" "$@"
+}
+
+
 ########################################################################
 # cert management
 ########################################################################
