@@ -641,8 +641,11 @@ function cis() { $CONTAINER_ENGINE images --format '{{.Repository}}:{{.Tag}}' "$
 function dis() { CONTAINER_ENGINE=docker cis "$@"; }
 function pis() { CONTAINER_ENGINE=podman cis "$@"; }
 
-# List images with details
-function ci() { $CONTAINER_ENGINE images --format 'table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.CreatedSince}}\t{{.Size}}' "$@" | tail -n +2 | sort; }
+# List images with details, newest at the bottom
+function ci() {
+  $CONTAINER_ENGINE images --format 'table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.CreatedSince}}\t{{.Size}}' "$@" \
+    | { IFS= read -r HEADER; printf '%s\n' "$HEADER"; tac; }
+}
 function di() { CONTAINER_ENGINE=docker ci "$@"; }
 function pi() { CONTAINER_ENGINE=podman ci "$@"; }
 
