@@ -643,6 +643,14 @@ function pidstart () {
   done
 }
 
+since() {
+  local marker
+  marker="$(mktemp)"
+  "$@"
+  find . -cnewer "$marker" -type f -not -path './.git/*' -not -path '*/__pycache__/*' | sort
+  rm -f "$marker"
+}
+
 ########################################################################
 # news/weather
 ########################################################################
