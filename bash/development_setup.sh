@@ -62,6 +62,7 @@ ENV_LIST=(
   age
   awscli
   bat
+  crane
   difftastic
   direnv
   eksctl
@@ -70,11 +71,11 @@ ENV_LIST=(
   fzf
   ghorg
   helm
+  jq
+  just
   minikube
   packer
   peco
-  jq
-  just
   rclone
   ripgrep
   sops
@@ -89,8 +90,8 @@ ENV_LIST=(
   websocat
   wtfutil
   xh
-  yq
   yj
+  yq
 )
 
 EXTREPO_LIST=(
